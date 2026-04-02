@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation | Jyoti & Rishabh | Rani & Rahul</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Montserrat:wght@300;400;600&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #fff5f7;
+            --accent-pink: #f472b6;
+            --gold: #d4af37;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-pink);
+            color: #4a4a4a;
+            overflow-x: hidden;
+        }
+
+        .hindi {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+
+        .cursive {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating Petals Animation */
+        .petal {
+            position: fixed;
+            background-color: #ffc0cb;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .hero-gradient {
+            background: linear-gradient(rgba(255, 245, 247, 0.8), rgba(255, 245, 247, 0.8)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .event-card {
+            background: white;
+            border: 1px solid #fee2e2;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: scale(1.02);
+        }
+
+        .lang-btn {
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background-color: var(--accent-pink);
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-pink-50">
+
+    <!-- Petals Background -->
+    <div id="petals-container"></div>
+
+    <!-- Language Toggle -->
+    <div class="fixed top-4 right-4 z-50 flex space-x-2 bg-white/80 p-1 rounded-full shadow-lg backdrop-blur-sm">
+        <button id="btn-en" onclick="setLanguage('en')" class="lang-btn active px-4 py-1 rounded-full text-sm font-semibold">EN</button>
+        <button id="btn-hi" onclick="setLanguage('hi')" class="lang-btn px-4 py-1 rounded-full text-sm font-semibold">हिन्दी</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col items-center justify-center text-center px-4 hero-gradient relative">
+        <div class="fade-in">
+            <p class="text-gold uppercase tracking-widest mb-4 font-semibold" data-en="A Sacred Union" data-hi="|| श्री गणेशाय नम: ||"></p>
+            <h2 class="text-3xl md:text-5xl cursive text-pink-600 mb-2" data-en="Mangal Parinay" data-hi="मंगल परिणय"></h2>
+            
+            <div class="my-12">
+                <div class="mb-8">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-2">Jyoti <span class="cursive text-pink-400">&</span> Rishabh</h1>
+                    <p class="text-gray-500 italic" data-en="(Bhuri & Golu)" data-hi="(भूरी एवं गोलू)"></p>
+                </div>
+                
+                <div class="text-2xl font-light text-pink-300 my-4" data-en="&" data-hi="संग"></div>
+                
+                <div class="mt-8">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-2">Rani <span class="cursive text-pink-400">&</span> Rahul</h1>
+                </div>
+            </div>
+
+            <div class="mt-8">
+                <p class="text-xl md:text-2xl font-semibold" data-en="Sunday, 26th April 2026" data-hi="रविवार, 26 अप्रैल 2026"></p>
+                <div id="countdown" class="flex justify-center space-x-4 mt-6 text-pink-600 font-bold">
+                    <!-- Countdown injected here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Invitation Text -->
+    <section class="py-20 px-6 text-center bg-white">
+        <div class="max-w-3xl mx-auto fade-in">
+            <img src="https://img.icons8.com/ios/100/f472b6/wedding-rings.png" class="mx-auto w-16 mb-6 opacity-60" alt="rings">
+            <p class="text-lg md:text-xl leading-relaxed italic" 
+               data-en="With the blessings of our ancestors and the grace of our Kuldevi, we cordially invite you to celebrate the wedding ceremony of our beloved daughters."
+               data-hi="माँ कुलदेवीजी की असीम कृपा से हमारे परिवार में शुभ प्रसंग आया है, हमारी लाड़ली सुपुत्री ज्योति एवं रानी के मंगल परिणय के शुभ अवसर पर अपने वात्सल्यमय स्नेहल शुभाशीर्वाद से नवयुगल के भावी जीवन को ज्योतिर्मय करें।">
+            </p>
+            <div class="mt-8 h-1 w-24 bg-pink-200 mx-auto rounded-full"></div>
+        </div>
+    </section>
+
+    <!-- Schedule -->
+    <section class="py-20 px-4 bg-pink-50">
+        <div class="max-w-5xl mx-auto">
+            <h3 class="text-3xl font-bold text-center mb-12 text-pink-600" data-en="Wedding Program" data-hi="कार्यक्रम विवरण"></h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Day 1 -->
+                <div class="fade-in space-y-6">
+                    <h4 class="text-2xl font-bold border-b-2 border-pink-200 pb-2" data-en="Saturday, 25 April 2026" data-hi="शनिवार, 25 अप्रैल 2026"></h4>
+                    
+                    <div class="event-card p-6 rounded-2xl">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-pink-600" data-en="Ganesh Pujan" data-hi="श्री गणेश पूजन"></span>
+                            <span class="text-sm bg-pink-100 px-3 py-1 rounded-full">07:30 AM</span>
+                        </div>
+                    </div>
+
+                    <div class="event-card p-6 rounded-2xl">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-pink-600" data-en="Mandap & Mata Pujan" data-hi="मण्डप व माता पूजन"></span>
+                            <span class="text-sm bg-pink-100 px-3 py-1 rounded-full">11:00 AM & 03:00 PM</span>
+                        </div>
+                    </div>
+
+                    <div class="event-card p-6 rounded-2xl">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-pink-600" data-en="Mahila Sangeet" data-hi="महिला संगीत"></span>
+                            <span class="text-sm bg-pink-100 px-3 py-1 rounded-full">08:30 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="fade-in space-y-6">
+                    <h4 class="text-2xl font-bold border-b-2 border-pink-200 pb-2" data-en="Sunday, 26 April 2026" data-hi="रविवार, 26 अप्रैल 2026"></h4>
+                    
+                    <div class="event-card p-6 rounded-2xl">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-pink-600" data-en="Sagai Rasam" data-hi="सगाई रस्म"></span>
+                            <span class="text-sm bg-pink-100 px-3 py-1 rounded-full">01:00 PM</span>
+                        </div>
+                    </div>
+
+                    <div class="event-card p-6 rounded-2xl">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-pink-600" data-en="Shubh Lagna" data-hi="शुभ लग्न (गौरस लग्न)"></span>
+                            <span class="text-sm bg-pink-100 px-3 py-1 rounded-full">Evening</span>
+                        </div>
+                    </div>
+
+                    <div class="event-card p-6 rounded-2xl border-2 border-pink-300">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-bold text-pink-700" data-en="Reception (Preeti Bhoj)" data-hi="प्रीति-भोज"></span>
+                            <span class="text-sm bg-pink-200 px-3 py-1 rounded-full">07:00 PM Onwards</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-2 italic" data-en="Awaiting your arrival until the end." data-hi="सांय: 07 बजे से आपके आगमन तक"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Venue Section -->
+    <section class="py-20 px-4 bg-white text-center">
+        <div class="max-w-3xl mx-auto fade-in">
+            <h3 class="text-3xl font-bold mb-8 text-pink-600" data-en="Venue" data-hi="विवाह स्थल"></h3>
+            <div class="p-8 border-4 border-double border-pink-100 rounded-3xl">
+                <p class="text-2xl font-bold mb-2">Hansraj Marriage Garden</p>
+                <p class="text-lg text-gray-600" data-en="Adalpura, Gogawan" data-hi="हंसराज मैरिज गार्डन, अदलपुरा (गोगावां)"></p>
+            </div>
+            
+            <div class="mt-12 p-4 bg-pink-50 rounded-xl inline-block border border-pink-200">
+                <p class="font-bold text-pink-700" data-en="Important Note: 'Pairavani' tradition is closed." data-hi="नोट: पैरावणी प्रथा बंद है..।"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Family/RSVP -->
+    <section class="py-20 px-4 bg-pink-50">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+            <h3 class="text-3xl font-bold mb-12 text-pink-600" data-en="With Best Compliments" data-hi="दर्शनाभिलाषी एवं विनीत"></h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-gray-700">
+                <div>
+                    <h5 class="font-bold text-pink-500 mb-4" data-en="Family" data-hi="समस्त कर्मा परिवार"></h5>
+                    <p>Jitendra (Jeetu), Hariom, Sachin, Arpit, Kartik, Karan, Deepak, Krishna, Pratham, Bhavna, Poonam, Mahi, Kanak</p>
+                </div>
+                <div>
+                    <h5 class="font-bold text-pink-500 mb-4" data-en="Contact" data-hi="संपर्क"></h5>
+                    <p class="text-xl font-mono">7477067515</p>
+                    <p class="text-xl font-mono">9165420977</p>
+                </div>
+            </div>
+            
+            <div class="mt-20">
+                <p class="cursive text-3xl text-pink-400" data-en="Waiting for you!" data-hi="आपका हार्दिक अभिनंदन!"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center text-gray-400 text-xs">
+        <p>&copy; 2026 Karma Family. Digital Invite.</p>
+    </footer>
+
+    <script>
+        // Language Toggle Logic
+        function setLanguage(lang) {
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.innerText = el.getAttribute(`data-${lang}`);
+                if (lang === 'hi') {
+                    el.classList.add('hindi');
+                } else {
+                    el.classList.remove('hindi');
+                }
+            });
+
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.getElementById('btn-hi').classList.toggle('active', lang === 'hi');
+        }
+
+        // Scroll Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Petals Animation
+        const container = document.getElementById('petals-container');
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            const size = Math.random() * 15 + 10 + 'px';
+            petal.style.width = size;
+            petal.style.height = size;
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 5 + 5 + 's';
+            petal.style.opacity = Math.random() * 0.5 + 0.2;
+            container.appendChild(petal);
+
+            setTimeout(() => petal.remove(), 10000);
+        }
+        setInterval(createPetal, 400);
+
+        // Countdown Timer
+        const weddingDate = new Date("April 26, 2026 00:00:00").getTime();
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+            const countdownEl = document.getElementById('countdown');
+            if (distance < 0) {
+                countdownEl.innerHTML = "LIVES TOGETHER FOREVER";
+            } else {
+                countdownEl.innerHTML = `
+                    <div class="flex flex-col"><span class="text-3xl">${days}</span><span class="text-xs uppercase">Days</span></div>
+                    <div class="flex flex-col"><span class="text-3xl">${hours}</span><span class="text-xs uppercase">Hours</span></div>
+                    <div class="flex flex-col"><span class="text-3xl">${mins}</span><span class="text-xs uppercase">Mins</span></div>
+                `;
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Initial Language Setup
+        setLanguage('hi');
+    </script>
+</body>
+</html>
